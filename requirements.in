@@ -12,7 +12,6 @@ nltk
 praw
 psycopg[binary]>=3.3.11
 pytz
-tweepy
 SQLAlchemy
 sentry-sdk
 django-querysetsequence

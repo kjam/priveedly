@@ -6,10 +6,11 @@ from django.conf import settings
 import logging
 import pytz
 import tweepy
+import os 
 
 from datetime import datetime, timedelta
 
-logging.basicConfig(filename='/var/log/priveedly/parse.log', encoding='utf-8', level=logging.INFO)
+logging.basicConfig(filename=os.environ.get('PARSE_LOG'), encoding='utf-8', level=logging.INFO)
 
 def parse_all_lists():
     all_lists = TwitterList.objects.all()

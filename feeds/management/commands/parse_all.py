@@ -4,9 +4,10 @@ from sites.management_commands import parse_lobsters, parse_hackernews, parse_al
 
 from datetime import datetime
 import logging
+import os
 
 
-logging.basicConfig(filename='/var/log/priveedly/parse.log',
+logging.basicConfig(filename=os.environ.get('PARSE_LOG'),
                     encoding='utf-8',
                     level=logging.INFO,
                     datefmt='%Y-%m-%d %H:%M:%S')

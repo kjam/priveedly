@@ -6,11 +6,12 @@ import praw
 import pytz
 import random
 import requests
+import os
 
 from hackernews import HackerNews
 from datetime import datetime, timedelta, timezone
 
-logging.basicConfig(filename='/var/log/priveedly/parse.log',
+logging.basicConfig(filename=os.environ.get('PARSE_LOG'),
                     encoding='utf-8',
                     level=logging.INFO,
                     datefmt='%Y-%m-%d %H:%M:%S')
