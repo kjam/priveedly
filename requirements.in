@@ -17,3 +17,4 @@ SQLAlchemy
 sentry-sdk
 django-querysetsequence
 gevent
+gunicorn

@@ -1,0 +1,15 @@
+[Unit]
+Description=Gunicorn daemon for priveedly
+After=network.target postgresql.service
+
+[Service]
+User=www-data
+Group=www-data
+EnvironmentFile=/var/www/priveedly/.env
+WorkingDirectory=/var/www/priveedly
+ExecStart=/var/www/venv/priveedly/bin/gunicorn priveedly.wsgi:application --bind 0.0.0.0:9090 --workers 3 --threads 2
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

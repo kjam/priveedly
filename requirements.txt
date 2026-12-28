@@ -35,6 +35,8 @@ gevent==26.9.0
     # via -r requirements.in
 greenlet==3.5.6
     # via gevent
+gunicorn==27.0.1
+    # via -r requirements.in
 idna==3.22
     # via requests
 joblib==1.6.0
