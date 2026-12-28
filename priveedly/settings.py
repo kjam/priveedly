@@ -78,13 +78,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'priveedly.wsgi.application'
 
-
-LOGIN_REQUIRED_IGNORE_PATHS = [
-    r'/admin',
-    r'/accounts/login/$',
-    r'/accounts/logout/$',
-]
-
 LOGIN_REDIRECT_URL = "/"
 
 # Database

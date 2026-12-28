@@ -81,12 +81,6 @@ TEMPLATES = [
 WSGI_APPLICATION = 'priveedly.wsgi.application'
 
 
-LOGIN_REQUIRED_IGNORE_PATHS = [
-    r'/admin',
-    r'/accounts/login/$',
-    r'/accounts/logout/$',
-]
-
 LOGIN_REDIRECT_URL = "/"
 
 # Database
@@ -160,19 +154,13 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 sentry_sdk.init(
-    dsn=os.environ.get('SENTRY_DSN'),
-    integrations=[
-        DjangoIntegration(),
-    ],
-
-    # Set traces_sample_rate to 1.0 to capture 100%
-    # of transactions for performance monitoring.
-    # We recommend adjusting this value in production.
-    traces_sample_rate=0.1,
-
-    # If you wish to associate users to errors (assuming you are using
-    # django.contrib.auth) you may enable sending PII data.
-    send_default_pii=False
+    dsn=os.environ.get("SENTRY_DSN"),
+    # Remove send_default_pii=False; configure data_collection if needed:
+    data_collection={
+        "user_info": False,
+        "http_bodies": [],
+    },
+    # Keep/adjust your remaining SDK 3.x-compatible options
 )
 
 TWITTER_CONSUMER_KEY = os.environ.get('TWITTER_CONSUMER_KEY')
