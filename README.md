@@ -15,7 +15,7 @@ No longer supported but might work:
 
 The project is built using the [Django web framework](https://www.djangoproject.com/), [scikit-learn](https://scikit-learn.org/stable/) and with very minimal Javascript and Python-based feed scraping. It is currently only useful for you if you know Python and can navigate setting up your own server.
 
-> A short video [introduction to Priveedly is on YouTube](https://youtu.be/_aHZlSUO8Qs)
+> A short video [introduction to Priveedly is on YouTube](https://youtu.be/J6SVGapJ1L0)
 
 If this is too advanced for you, stay tuned! I plan to find some one-click install setups for non-dev/tech folks. 🙂
 
@@ -45,15 +45,14 @@ For those who already know Python, the basic setup is as follows:
  git clone https://github.com/kjam/priveedly.git
 ```
 
-2. Create a virtual or Conda environment.
+2. Install uv if you don't already have it.
 ```bash
- conda create -n priveedly
+ curl -LsSf https://astral.sh/uv/install.sh | sh
  ```
 
 3. Install dependencies:
 ```bash
- conda install pip
- pip install -r requirements.txt
+uv pip sync requirements.txt 
  ```
 
 4. Create database that can be used with Django, like postgresql (or your favorite database here).
