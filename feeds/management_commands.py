@@ -3,6 +3,7 @@ from feeds.models import Feed, FeedEntry
 import feedparser
 import logging
 import pytz
+import os
 
 from datetime import datetime, timedelta, timezone
 from dateutil import parser as date_parser
@@ -10,7 +11,7 @@ from django.utils.timezone import is_aware
 from lxml.html import fromstring
 
 
-logging.basicConfig(filename='/var/log/priveedly/parse.log',
+logging.basicConfig(filename=os.environ.get('PARSE_LOG'),
                     encoding='utf-8',
                     level=logging.INFO,
                     datefmt='%Y-%m-%d %H:%M:%S')

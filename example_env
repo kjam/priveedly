@@ -22,7 +22,7 @@ REDDIT_PASSWORD=____
 REDDIT_USER_AGENT="my version of priveedly via praw"
 
 PIPELINE_FILE=___enter path to your pipeline file if you trained your own via scikitlearn___
-
+PARSE_LOG=____
 
 # I don't know if this works anymore :(
 TWITTER_CONSUMER_KEY=____
