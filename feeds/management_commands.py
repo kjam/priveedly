@@ -33,9 +33,8 @@ def parse_all_feeds():
     for feed in all_feeds:
         try:
             parse_feed(feed)
-        except Exception as e:
-            logging.error(e)
-            logging.error('Problem parsing %s' % feed)
+        except Exception:
+            logging.error('Problem parsing %s' % feed, exc_info=True)
     logging.info('Finished parsing {} feeds.'.format(len(all_feeds)))
 
 def get_pub_date(entry):
@@ -81,15 +80,16 @@ def parse_feed(feed):
     entry_count = 0
     entries = feedparser.parse(feed.url)
     for entry in entries.entries:
-        pub_date = get_pub_date(entry)
+        try:
+            pub_date = get_pub_date(entry)
 
-        # this speeds up queries once you have many entries
-        filter_date = datetime.now().replace(tzinfo=timezone.utc) - timedelta(days=120)
-        if not FeedEntry.objects.filter(published__gte=filter_date, url=entry.link) and pub_date >= filter_date:
-            title = get_title(entry)
-            desc = get_description(entry)
+            # this speeds up queries once you have many entries
+            filter_date = datetime.now().replace(tzinfo=timezone.utc) - timedelta(days=120)
+            if not FeedEntry.objects.filter(published__gte=filter_date, url=entry.link) and pub_date >= filter_date:
+                title = get_title(entry)
+                desc = get_description(entry)
 
-            e = FeedEntry(
+                e = FeedEntry(
                     feed=feed,
                     title=title,
                     url=entry.link,
@@ -98,14 +98,18 @@ def parse_feed(feed):
                     published=pub_date,
                 )
 
-            img = get_image(desc)
-            if img:
-                e.image_url = img
+                img = get_image(desc)
+                if img:
+                    e.image_url = img
 
-            e.save()
-            entry_count += 1
-            if not feed.last_entry or e.published > feed.last_entry:
-                feed.last_entry = e.published
+                e.save()
+                entry_count += 1
+                if not feed.last_entry or e.published > feed.last_entry:
+                    feed.last_entry = e.published
+        except Exception:
+            logging.error("Error parsing feed {} post {} at {}".format(
+                feed, getattr(entry, 'title', ''), getattr(entry, 'link', '')), exc_info=True)
+
 
     feed.updated = pytz.utc.localize(datetime.utcnow())
     feed.save()

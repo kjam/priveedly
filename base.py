@@ -3,6 +3,7 @@ from __future__ import unicode_literals
 
 from django.db import models
 from django.utils.html import strip_tags
+from utils import clean_url
 
 class Entry(models.Model):
 
@@ -14,9 +15,9 @@ class Entry(models.Model):
         HN = 'HN', 'Hacker News'
 
     title = models.CharField(max_length=355)
-    url = models.URLField(max_length=400)
+    url = models.URLField(max_length=2000)
     description = models.TextField()
-    image_url = models.URLField(null=True, blank=True, default='')
+    image_url = models.URLField(null=True, blank=True, default='', max_length=2000)
     published = models.DateTimeField()
     created = models.DateTimeField(auto_now_add=True)
     read = models.BooleanField(default=False)
@@ -32,6 +33,13 @@ class Entry(models.Model):
     @property
     def safe_text(self):
         return strip_tags(self.description)
+
+    def save(self, *args, **kwargs):
+        if self.url:
+            self.url = clean_url(self.url)
+        if self.image_url:
+            self.image_url = clean_url(self.image_url)
+        super().save(*args, **kwargs)
 
     class Meta:
         ordering = ('published',)

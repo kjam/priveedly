@@ -23,7 +23,7 @@ import nltk
 nltk.download('stopwords')
 nltk.download('punkt_tab')
 
-logging.basicConfig(filename='/var/log/priveedly/rate.log',
+logging.basicConfig(filename=os.environ.get('PARSE_LOG')
                     encoding='utf-8',
                     level=logging.INFO,
                     datefmt='%Y-%m-%d %H:%M:%S')
